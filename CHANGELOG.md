@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-11-30 - Add Robot Baseball
+
+- Add the new 3D robot baseball game to the visible cards (first) and the Details/search data, category Sports, `added` 2026-11-30 so the automatic NEW GAME badge shows for 30 days. The collection now contains 40 games.
+- It is published on the main site like Robot Football, so the card and Details link to narbehouse.github.io/bennyshub/apps/games/ROBOTBASEBALL/index.html. The picture is the canonical Hub one, narbehouse.github.io/bennyshub/images/games/robotbaseball.png (stamp ?v=56552c38517b, the first 12 hex of its SHA-256); no local thumbnail copy. The narbehouse.github.io release that adds the game and the picture goes out first.
+- The side bar's typed-in numbers (All games and Sports) are updated too; showcase.js recounts them when the page loads.
+- Changed files: index.html and CHANGELOG.md. Website-only listing update; Electron port: NO. Publication requested by the owner.
+
 ## 2026-11-28 - Who does what: NARBE Foundation and NARBE House
 
 - The owner clarified the roles: NARBE Foundation runs the free Adaptive Switch Kit Program, keeps a list of resources, hosts a Discord community for ideas and collaboration, and puts some resources toward the shared infrastructure that keeps SwitchedGames free and open source (AI tools for open-source game development, improvements to shared website assets). Paid partnerships and sponsorships are with NARBE House (NARBE LLC) only, and nothing on the site may read as Foundation money going to NARBE House.
