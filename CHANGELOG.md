@@ -1,5 +1,19 @@
 # Changelog
 
+## 2026-12-08 - Add NARBE A Maze In Stories
+
+- Add the story maze game to the visible cards (first) and the Details/search data, category Puzzle, Word & Memory, `added` 2026-12-08 so the automatic NEW GAME badge shows for 30 days. The collection now contains 41 games.
+- It is published from its own repository, like Ben's Food Court, so the card and Details link to narbehouse.github.io/a-maze-in-stories/. The picture is the canonical Hub one, narbehouse.github.io/bennyshub/images/games/narbeamazeinstories.png (stamp ?v=a7dfe1bb4eb1, the first 12 hex of its SHA-256); no local thumbnail copy. The game and the picture were already live on narbehouse.github.io.
+- The card description is the one in Benny's Hub. Robot Baseball's picture now loads lazily, since it is no longer the first card.
+- The side bar's typed-in numbers (All games and Puzzle, Word & Memory) are updated too; showcase.js recounts them when the page loads.
+- Changed files: index.html and CHANGELOG.md. Website-only listing update; Electron port: NO. Requested by the owner.
+
+## 2026-12-08 - Two games with their own licenses; "free, with public code"
+
+- Ben's Food Court and NARBE A Maze In Stories now each have their own community license (free to play and source-available: the code may be used in free projects, their characters and stories belong to NARBE, and nobody may charge for them). The rest of the collection stays MIT.
+- The about page, home page, footers, crypto statement and support pop-up no longer say that everything is open source. They say the games are free, that most of the collection is open source, or that its source is on GitHub. The Terms page names the two games and their licenses.
+- Changed files: aboutus.html, index.html, crypto-statement/index.html, support-modal.js and terms.html. Website only; Electron port: NO. Requested by the owner.
+
 ## 2026-11-30 - Add Robot Baseball
 
 - Add the new 3D robot baseball game to the visible cards (first) and the Details/search data, category Sports, `added` 2026-11-30 so the automatic NEW GAME badge shows for 30 days. The collection now contains 40 games.
