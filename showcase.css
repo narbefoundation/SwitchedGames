@@ -97,6 +97,37 @@
 @media(max-width:760px){html{scroll-padding-top:132px}.site-header{height:auto;min-height:71px;padding:13px 17px;gap:14px;flex-wrap:wrap}.brand>span{font-size:23px}.brand img{width:34px;height:29px}.site-header .hub-button{margin-left:auto;font-size:10px;padding:8px 11px;min-height:37px;gap:7px}.hub-button .icon{width:14px;height:14px}.menu-button{display:flex;width:34px;height:34px}.search-box{order:4;max-width:none;width:100%;flex-basis:100%;padding:5px 11px}.search-box input{font-size:12px}.search-box kbd{display:none}.site-layout{display:block}.sidebar{display:none;position:fixed;top:122px;left:0;bottom:0;width:235px;height:calc(100dvh - 122px);z-index:45;min-height:0;box-shadow:20px 0 60px #0009}.sidebar.is-open{display:flex}main{padding:16px 16px 0}.hero-carousel{height:315px}.hero-slide{padding:24px;bottom:45px}.hero-slide h1,.hero-slide h2{font-size:45px}.hero-slide .eyebrow{font-size:7px}.hero-copy{max-width:330px;font-size:11px}.hero-tabs{height:45px}.hero-tabs button{font-size:10px;padding:0 12px;justify-content:center}.hero-shade{bottom:44px;background:linear-gradient(90deg,#141c2bf0,#141c2bbc 55%,#111a2b50)}.hero-carousel video{height:calc(100% - 45px)}.hub-strip{gap:10px;margin-bottom:23px;font-size:9px}.hub-strip a{font-size:10px}.games-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:15px 12px}.game-description{font-size:10px;min-height:30px}.game-card h3{font-size:12px}.filter-toggles{order:0;width:auto;flex-basis:auto;gap:15px}.filter-toolbar .sort-wrap{margin-left:auto}.select-wrap{min-width:130px}.filter-toggles{order:3;flex-basis:100%;gap:24px}.filter-toggles .toggle{font-size:10px}.library-heading{margin-bottom:16px}.library-heading>p{font-size:9px}.library-heading h2{font-size:30px}.story-feature{grid-template-columns:1fr 1.25fr}.story-feature-copy{padding:22px}.story-feature-copy h2{font-size:30px}.story-actions{gap:15px}.wis-inner{grid-template-columns:1fr;gap:12px}.drawer-body{padding:22px}.footer-links{gap:16px}.content-drawer>summary strong{font-size:13px}.hero-controls{bottom:60px;right:14px}.hero-controls .icon-button{width:30px;height:30px}}
 @media(max-width:500px){.site-header{gap:10px}.brand>span{font-size:21px}.brand{gap:8px}.brand img{width:31px;height:27px}.site-header .hub-button{font-size:9px;padding:7px 9px}.hub-button .icon{display:none}.menu-button{width:29px;height:32px}.hero-carousel{height:306px}.hero-slide{padding:22px 20px}.hero-slide h1,.hero-slide h2{font-size:42px}.hero-copy{max-width:270px;font-size:10px;margin-bottom:16px}.hero-slide .eyebrow{font-size:6px;letter-spacing:1px}.hero-tabs button{font-size:9px;padding:0 7px}.hero-shade{background:linear-gradient(90deg,#141c2bf0,#141c2bb8 70%,#111a2b75)}.hub-strip{align-items:flex-start;padding:13px 0}.hub-strip>.icon{margin-top:3px}.hub-strip p{font-size:9px}.hub-strip a{margin-top:3px}.hub-strip a .icon{display:none}.games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 11px}.library-heading h2{font-size:28px}.library-heading>p{max-width:60px;text-align:right;line-height:1.5}.game-card h3{font-size:11px}.game-description{font-size:9px;min-height:27px}.game-card-body{padding:10px}.game-card-footer .game-category{font-size:7px}.game-status{font-size:6px;left:7px;padding:5px 6px}.game-card-credit{font-size:7px}.story-feature{grid-template-columns:1fr}.story-photo{height:210px;min-height:0}.story-photo img{object-position:50% 40%}.story-feature-copy{padding:25px}.story-feature-copy h2{font-size:34px}.story-feature-copy>p:not(.eyebrow){font-size:12px}.story-actions .button{font-size:10px}.game-request{font-size:10px;padding-bottom:22px;line-height:1.9}.game-request a{margin-left:0}.more-heading h2{font-size:29px}.content-drawer>summary{gap:13px;padding:18px 0}.content-drawer>summary small{font-size:10px}.drawer-body{padding:20px}.drawer-body h2{font-size:27px}.submit-grid,.switchkit-inner,.involved-grid{grid-template-columns:1fr;gap:20px}.switchkit-header,.switchkit-cta,.involve-card--full{grid-column:auto}.kit-photo-inuse img{max-height:220px}.submit-grid{gap:25px}.drawer-body p{font-size:12px}.drawer-body .submit-guide{font-size:10px}.filter-toggles{gap:15px;justify-content:space-between}.filter-toggles .toggle{font-size:9px;gap:6px}.filter-summary{font-size:10px}.dialog-body{padding:22px}.dialog-body h2{font-size:32px}.footer-top .brand>span{font-size:24px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.brand-intro{display:none!important}}
+.group-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.group-link .icon { width: 17px; height: 17px; }
+.group-link:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 1200px) {
+  .group-link { font-size: 12px; }
+}
+@media (min-width: 761px) and (max-width: 840px) {
+  .catalog-header { gap: 14px; }
+  .search-box kbd { display: none; }
+}
+/* Keep the group beside search when the rest of the navigation collapses. */
+@media (max-width: 760px) {
+  .search-box { flex-basis: calc(100% - 150px); min-width: 0; }
+  .group-link { order: 5; min-height: 36px; }
+}
+@media (max-width: 389px) {
+  .catalog-header { padding-inline: 10px; gap: 8px; }
+  .catalog-header .brand>span { font-size: 16px; }
+  .catalog-header .brand>span>span { display: block; }
+  .search-box { padding-inline: 8px; gap: 6px; }
+}
+
 /* Switch Kit support dialog on the homepage and About page. */
 .support-dialog {
   --support-bg: #1a222f;
@@ -211,6 +242,14 @@
   text-underline-offset: 3px;
 }
 .support-footer a:hover { color: var(--ink); }
+.support-community {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  border-top: 1px solid var(--support-edge);
+  padding-top: 6px;
+}
 @media (prefers-color-scheme: light) {
   .support-dialog {
     color-scheme: light;
@@ -224,10 +263,10 @@
     --support-tint: #e5f1ff;
   }
 }
-@media (max-width: 520px), (max-height: 780px) {
+@media (max-width: 520px), (max-height: 880px) {
   .support-dialog { --support-gutter: clamp(16px, 4vw, 42px); font-size: .9375rem; line-height: 1.42; }
   .support-body { padding-top: 32px; }
-  .support-kit { margin-bottom: 10px; max-width: min(348px, 46vh); }
+  .support-kit { margin-bottom: 10px; max-width: min(348px, 40vh); }
   .support-body .support-cost { margin-top: 12px; font-size: clamp(1.45rem, 6.7vw, 2rem); }
   .support-body .support-monthly { font-size: 1rem; }
   .support-body .support-impact { margin-top: 10px; font-size: .875rem; }
@@ -241,13 +280,13 @@
   .support-dialog h2 { font-size: 1.5rem; }
   .support-body .support-cost { font-size: 1.375rem; }
 }
-@media (max-width: 520px) and (max-height: 770px), (max-height: 610px) {
+@media (max-width: 520px) and (max-height: 800px), (max-height: 680px) {
   .support-dialog { --support-gutter: 14px; font-size: .875rem; }
   .support-body { padding-top: 16px; line-height: 1.34; }
   .support-dialog h2 { margin-bottom: 6px; }
   .support-body p + p, .support-body p[class] { margin-top: 6px; }
   .support-body .support-monthly { font-size: 1em; }
-  .support-kit { max-width: 32vh; margin-bottom: 6px; }
+  .support-kit { max-width: 28vh; margin-bottom: 6px; }
   .support-actions { padding-block: 8px; gap: 4px; }
   .support-donate { min-height: 48px; }
 }

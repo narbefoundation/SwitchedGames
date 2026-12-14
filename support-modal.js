@@ -5,6 +5,7 @@
   var cookieName = 'switchedgames-support-dialog-seen';
   var DONATE_URL = 'https://givebutter.com/donate-narbe';
   var BUILD_URL = 'https://narbehouse.github.io/build-with-us/';
+  var GROUP_URL = 'https://www.facebook.com/groups/1589264892782304';
   // Original kit photo from images/switchkit/PXL_20260401_165514544.jpg. The clip paths use
   // its native coordinates. Only the area used by the parts is embedded, without EXIF data.
   var switchKit = `
@@ -98,6 +99,10 @@
         </a>
         <button type="button" class="button support-continue" data-support-close>Continue to Games</button>
         <p class="support-footer">Want to see a different game or add a feature? <a href="${BUILD_URL}" target="_blank" rel="noopener">Work with NARBE House<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <p class="support-footer support-community">
+          <a href="${GROUP_URL}" target="_blank" rel="noopener noreferrer">Join the SwitchedGames Facebook group<span class="sr-only"> (opens in a new tab)</span></a>
+          Talk about games, see what’s new, and share ideas.
+        </p>
       </div>`;
     document.body.appendChild(dialog);
 
@@ -142,6 +147,16 @@
     });
 
     dialog.showModal();
+    // Large text can make the pinned controls cover the entire message.
+    if (typeof ResizeObserver !== 'undefined') {
+      var actions = dialog.querySelector('.support-actions');
+      var observer = new ResizeObserver(function () {
+        actions.style.position = actions.offsetHeight > dialog.clientHeight * 0.75 ? 'static' : '';
+      });
+      observer.observe(dialog);
+      observer.observe(actions);
+      dialog.addEventListener('close', function () { observer.disconnect(); }, { once: true });
+    }
     document.documentElement.style.overflow = 'hidden';
     dialog.scrollTop = 0;
     title.focus({ preventScroll: true });
