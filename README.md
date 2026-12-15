@@ -5,3 +5,11 @@
 This repository contains the SwitchedGames catalog and website. Game cards link to the games hosted in Benny's Hub; the game source, licenses and detailed credits live with each hosted game.
 
 Benny’s Hub is the authoritative source for game thumbnails and launch paths, recorded in `bennyshub/apps/games/games.json`. Both the NARBE House and SwitchedGames indexes are showcases of that catalog. SwitchedGames cards, Details images and the hero poster use the published Hub image URLs directly; do not copy game thumbnails into this repository. Replace a thumbnail in the Hub to update every showcase that uses its canonical URL. Site-specific branding and switch-kit photography remain local.
+
+## Game badges
+
+Set dates in the game's entry in `#game-data` in `index.html`. Use `YYYY-MM-DD` and keep the original `added` date. When a revised game goes live, set `updated` to that release date. For the next update, replace just the `updated` date.
+
+The catalog checks the visitor's local date when the page loads. **NEW GAME** takes priority for the first 30 calendar days after listing, including launch day. **UPDATED** appears on older games for 30 calendar days including the update day. For example, `"updated": "2026-12-15"` shows **UPDATED** through January 13, 2027. Badges expire automatically. Missing, invalid and future dates are ignored.
+
+The default order uses the most recent valid date on each game, including after a badge expires. Ties keep their catalog order. Games without a valid date come last. A–Z, Z–A and Recently played keep their own ordering.

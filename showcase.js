@@ -1,8 +1,7 @@
 /* SwitchedGames showcase. Individual games and Benny's Hub retain their existing URLs. */
 (() => {
   'use strict';
-  // A game shows the NEW GAME badge for this many days after its "added" date (YYYY-MM-DD in #game-data).
-  const NEW_BADGE_DAYS = 30;
+  const BADGE_DAYS = 30;
   const data = JSON.parse(document.getElementById('game-data').textContent);
   const byId = new Map(data.map(game => [game.id, game]));
   const $ = selector => document.querySelector(selector);
@@ -27,14 +26,18 @@
     sports: 'Sports', strategy: 'Strategy & Board', arcade: 'Arcade & Action',
     puzzle: 'Puzzle, Word & Memory', simulation: 'Simulation', 'cause-effect': 'Cause & Effect', casino: 'Casino'
   };
-  // Badge recently added games, using the visitor's local date at page load.
-  function isNewGame(game, today = new Date()) {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(game.added || '');
-    if (!match) return false;
-    const added = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
-    const start = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-    const age = Math.round((start - added) / 86400000);
-    return age >= 0 && age < NEW_BADGE_DAYS;
+  // Compare local calendar dates as UTC midnights so daylight saving
+  // changes never add or subtract a day from either badge.
+  const now = new Date();
+  const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const UNDATED = Number.MAX_SAFE_INTEGER;
+  function ageInDays(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return UNDATED;
+    const date = Date.parse(value);
+    // Some engines normalize invalid dates such as February 30 to March.
+    if (!Number.isFinite(date) || new Date(date).toISOString().slice(0, 10) !== value) return UNDATED;
+    const age = (today - date) / 86400000;
+    return age >= 0 ? age : UNDATED;
   }
   // A card's category line comes from its data, like the filters, so the two never disagree (five cards had
   // dropped a category, e.g. NARBE Racer showed only Sports but is also filed under Arcade & Action; 2026-11-28).
@@ -42,13 +45,24 @@
     const label = cards.get(game.id)?.querySelector('.game-category');
     if (label) label.textContent = game.categories.map(key => categories[key] || key).join(' · ');
   });
-  data.forEach(game => {
-    const art = cards.get(game.id)?.querySelector('.game-art');
-    if (!art || !isNewGame(game)) return;
-    const badge = document.createElement('span');
-    badge.className = 'game-status';
-    badge.textContent = 'NEW GAME';
-    art.after(badge);
+  const activityAge = new Map();
+  byId.forEach(game => {
+    const added = ageInDays(game.added);
+    const updated = ageInDays(game.updated);
+    activityAge.set(game.id, Math.min(added, updated));
+    const card = cards.get(game.id);
+    const art = card?.querySelector('.game-art');
+    if (!art) return;
+    const status = added < BADGE_DAYS ? 'NEW GAME' : updated < BADGE_DAYS ? 'UPDATED' : '';
+    const existing = card.querySelector('.game-status');
+    if (!status) {
+      existing?.remove();
+      return;
+    }
+    const badge = existing || document.createElement('span');
+    badge.className = status === 'UPDATED' ? 'game-status game-status-updated' : 'game-status';
+    badge.textContent = status;
+    if (!existing) art.after(badge);
   });
   // Every count in the side bar comes from the game data, so adding a game keeps them right. (They were typed into
   // the page and fell behind: All games said 32 with 39 games, Cause & Effect 6 with 12, Simulation 1 with 5;
@@ -83,6 +97,9 @@
     if (sort.value === 'az') matches.sort((a, b) => a.title.localeCompare(b.title));
     else if (sort.value === 'za') matches.sort((a, b) => b.title.localeCompare(a.title));
     else if (collection === 'recent') matches.sort((a, b) => recent.indexOf(a.id) - recent.indexOf(b.id));
+    // The newest activity stays first even after its badge expires.
+    // Stable sort keeps catalog order for ties and undated games.
+    else matches.sort((a, b) => activityAge.get(a.id) - activityAge.get(b.id));
     const visible = new Set(matches.map(game => game.id));
     cards.forEach((card, id) => { card.hidden = !visible.has(id); });
     matches.forEach(game => grid.append(cards.get(game.id)));
