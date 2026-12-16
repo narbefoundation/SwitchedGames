@@ -53,7 +53,8 @@
     const card = cards.get(game.id);
     const art = card?.querySelector('.game-art');
     if (!art) return;
-    const status = added < BADGE_DAYS ? 'NEW GAME' : updated < BADGE_DAYS ? 'UPDATED' : '';
+    const showUpdate = game.preferUpdated && updated < added && updated < BADGE_DAYS;
+    const status = showUpdate ? 'UPDATED' : added < BADGE_DAYS ? 'NEW GAME' : updated < BADGE_DAYS ? 'UPDATED' : '';
     const existing = card.querySelector('.game-status');
     if (!status) {
       existing?.remove();
