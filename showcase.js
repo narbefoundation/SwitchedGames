@@ -29,7 +29,7 @@
   const sort = $('#sort-filter');
   const categories = {
     sports: 'Sports', strategy: 'Strategy & Board', arcade: 'Arcade & Action',
-    puzzle: 'Puzzle, Word & Memory', simulation: 'Simulation', 'cause-effect': 'Cause & Effect', casino: 'Casino'
+    puzzle: 'Puzzle, Word & Memory', simulation: 'Simulation', 'cause-effect': 'Cause & Effect'
   };
   // Compare local calendar dates as UTC midnights so daylight saving
   // changes never add or subtract a day from either badge.
