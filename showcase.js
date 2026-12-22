@@ -10,10 +10,15 @@
     get(key, fallback) { try { return JSON.parse(localStorage.getItem(key)) ?? fallback; } catch { return fallback; } },
     set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } }
   };
-  const savedFavorites = store.get('switchedgames-favorites', []);
-  const savedRecent = store.get('switchedgames-recent', []);
-  let favorites = new Set((Array.isArray(savedFavorites) ? savedFavorites : []).filter(id => byId.has(id)));
-  let recent = (Array.isArray(savedRecent) ? savedRecent : []).filter(id => byId.has(id));
+  function savedGameIds(key) {
+    const saved = store.get(key, []);
+    if (!Array.isArray(saved)) return [];
+    // Keep both games available to people who saved the former combined listing.
+    const ids = saved.flatMap(id => id === 'BENNYSCHESSCHECKERS' ? ['BENNYSCHESS', 'BENNYSCHECKERS'] : [id]);
+    return [...new Set(ids.filter(id => byId.has(id)))];
+  }
+  let favorites = new Set(savedGameIds('switchedgames-favorites'));
+  let recent = savedGameIds('switchedgames-recent').slice(0, 30);
   let collection = 'all';
   const grid = $('#game-grid');
   const cards = new Map($$('.game-card').map(card => [card.dataset.gameId, card]));
