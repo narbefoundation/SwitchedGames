@@ -6,6 +6,10 @@ This repository contains the SwitchedGames catalog and website. Game cards link 
 
 Benny’s Hub is the authoritative source for game thumbnails and launch paths, recorded in `apps/games/games.json` in the [bennyshub repository](https://github.com/NARBEHOUSE/bennyshub/blob/main/apps/games/games.json). Both the NARBE House and SwitchedGames indexes are showcases of that catalog. SwitchedGames cards, Details images and the hero poster use the published Hub image URLs directly; do not copy game thumbnails into this repository. Replace a thumbnail in the Hub to update every showcase that uses its canonical URL. Site-specific branding and switch-kit photography remain local.
 
+## Switch guidance
+
+Point players to [Hub Settings](https://narbehouse.github.io/bennyshub/#settings) for Switch buttons, Scanning and Display. Space and Enter are the defaults. Keep the How the Hub works instructions, the About page, and any control notes consistent with the [Hub guide](https://narbehouse.github.io/developer-guide.html). Edit both the static card and the entry in `#game-data` when changing a description.
+
 ## Game badges
 
 Set dates in the game's entry in `#game-data` in `index.html`. Use `YYYY-MM-DD` and keep the original `added` date. When a revised game goes live, set `updated` to that release date. For the next update, replace just the `updated` date.
