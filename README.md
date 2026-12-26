@@ -8,7 +8,11 @@ Benny’s Hub is the authoritative source for game thumbnails and launch paths, 
 
 ## Switch guidance
 
-Point players to [Hub Settings](https://narbehouse.github.io/bennyshub/#settings) for Switch buttons, Scanning and Display. Space and Enter are the defaults. Keep the How the Hub works instructions, the About page, and any control notes consistent with the [Hub guide](https://narbehouse.github.io/developer-guide.html). Edit both the static card and the entry in `#game-data` when changing a description.
+Point players to [Hub Settings](https://narbehouse.github.io/bennyshub/#settings) for Switch buttons, Scanning and Display. Space and Enter are the defaults. Keep the How the Hub works instructions, the About page, and any control notes consistent with the [Hub guide](https://narbehouse.github.io/developer-guide.html). For offline play, send players to **Install, offline, Companion & data → Download for offline play** in the Hub. Wait for **Ready offline** and launch from that Hub on the same device. The catalog links open games online. Games work without Companion.
+
+A choice in the switch scan needs a visible, spoken, Cancel-first warning if it leaves switch control, including when clicked or tapped. Test Cancel, Back, Escape and return to the same choice, then intercept deliberate confirmation. Ordinary links outside scanning, including footer links, open directly.
+
+Edit both the static card and the entry in `#game-data` when changing a description.
 
 ## Game badges
 
